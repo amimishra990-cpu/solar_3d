@@ -1,8 +1,12 @@
 import { Card } from './ui/card';
+import { Button } from './ui/button';
 import { starData } from '../lib/planetaryData';
-import { Star, Info } from 'lucide-react';
+import { useSolarSystem } from '../lib/stores/useSolarSystem';
+import { Star, Info, Sparkles } from 'lucide-react';
 
 export function InfoOverlay() {
+  const { toggleSystemBuilder } = useSolarSystem();
+
   return (
     <div className="absolute top-4 left-4 pointer-events-auto">
       <Card className="bg-gray-900/95 backdrop-blur-sm border-gray-700 text-white p-4 max-w-sm">
@@ -44,6 +48,16 @@ export function InfoOverlay() {
               <p className="text-gray-400 italic mt-2">Note: Orbital spacing uses logarithmic scale for visualization while maintaining accurate distances in data.</p>
             </div>
           </div>
+        </div>
+
+        <div className="mt-4">
+          <Button
+            onClick={toggleSystemBuilder}
+            className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+          >
+            <Sparkles className="w-4 h-4 mr-2" />
+            Create Custom System
+          </Button>
         </div>
       </Card>
     </div>

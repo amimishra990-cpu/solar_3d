@@ -6,9 +6,10 @@ import { useSolarSystem } from '../lib/stores/useSolarSystem';
 
 interface PlanetProps {
   data: PlanetType;
+  onPositionUpdate?: (position: THREE.Vector3) => void;
 }
 
-export function Planet({ data }: PlanetProps) {
+export function Planet({ data, onPositionUpdate }: PlanetProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const groupRef = useRef<THREE.Group>(null);
   const [hovered, setHovered] = useState(false);
@@ -28,6 +29,10 @@ export function Planet({ data }: PlanetProps) {
       const x = Math.cos(angleRef.current) * orbitRadius;
       const z = Math.sin(angleRef.current) * orbitRadius;
       groupRef.current.position.set(x, 0, z);
+      
+      if (onPositionUpdate) {
+        onPositionUpdate(new THREE.Vector3(x, 0, z));
+      }
     }
     
     if (meshRef.current) {
@@ -39,6 +44,12 @@ export function Planet({ data }: PlanetProps) {
     e.stopPropagation();
     setSelectedPlanet(data);
   };
+
+  const hasAtmosphere = ['terrestrial', 'gas-giant', 'ice-giant', 'super-earth', 'hot-jupiter'].includes(data.type);
+  const atmosphereColor = data.type === 'gas-giant' ? '#FFA500' : 
+                          data.type === 'ice-giant' ? '#87CEEB' :
+                          data.type === 'hot-jupiter' ? '#FF4500' : '#4A90E2';
+  const atmosphereSize = data.type === 'gas-giant' || data.type === 'ice-giant' ? 1.15 : 1.08;
 
   return (
     <group ref={groupRef}>
@@ -64,6 +75,19 @@ export function Planet({ data }: PlanetProps) {
           metalness={0.3}
         />
       </mesh>
+      
+      {hasAtmosphere && (
+        <mesh>
+          <sphereGeometry args={[displayRadius * atmosphereSize, 32, 32]} />
+          <meshBasicMaterial
+            color={atmosphereColor}
+            transparent
+            opacity={data.type === 'gas-giant' || data.type === 'ice-giant' ? 0.3 : 0.15}
+            side={THREE.BackSide}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
       
       {(hovered || isSelected) && (
         <>

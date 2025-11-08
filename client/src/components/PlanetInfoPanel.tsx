@@ -1,9 +1,10 @@
 import { useSolarSystem } from '../lib/stores/useSolarSystem';
-import { X, Globe, Orbit, Thermometer, Activity, Wind, Eye } from 'lucide-react';
+import { X, Globe, Orbit, Thermometer, Activity, Wind, Eye, BarChart3 } from 'lucide-react';
 import { Card } from './ui/card';
+import { Button } from './ui/button';
 
 export function PlanetInfoPanel() {
-  const { selectedPlanet, setSelectedPlanet } = useSolarSystem();
+  const { selectedPlanet, setSelectedPlanet, toggleSpectralAnalysis } = useSolarSystem();
 
   if (!selectedPlanet) return null;
 
@@ -140,6 +141,14 @@ export function PlanetInfoPanel() {
               <div className="text-gray-400 text-sm mb-1">Spectral Classification</div>
               <p className="text-white text-sm">{selectedPlanet.spectralClass}</p>
             </div>
+
+            <Button
+              onClick={toggleSpectralAnalysis}
+              className="w-full bg-purple-600 hover:bg-purple-700"
+            >
+              <BarChart3 className="w-4 h-4 mr-2" />
+              View Spectral Analysis
+            </Button>
           </div>
         </div>
       </Card>
