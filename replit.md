@@ -2,7 +2,20 @@
 
 ## Overview
 
-This is an interactive 3D solar system visualization application that allows users to explore planets and exoplanets in a scientifically-inspired virtual environment. The application features a realistic rendering of celestial bodies, their orbits, and a habitable zone indicator, with detailed information panels for each planet. Built as a full-stack web application, it combines immersive 3D graphics with educational planetary data.
+This is an advanced interactive 3D solar system visualization application that allows users to explore planets, exoplanets, moons, and binary star systems in a scientifically-inspired virtual environment. The application features realistic rendering of celestial bodies with atmospheric effects, their orbits, asteroid belts, habitable zone indicators, transit event detection, spectral analysis, and a custom star system builder. Built as a full-stack web application, it combines immersive 3D graphics with educational planetary data and localStorage persistence for custom systems.
+
+## Recent Updates (November 2025)
+
+**Phase 2 Features Completed:**
+1. Atmospheric glow effects with planet-specific colors
+2. Moon systems (6 moons: Luna, Io, Europa, Ganymede, Callisto, Triton)
+3. Asteroid belt with 2000 instances
+4. Time-lapse mode (up to 100x simulation speed)
+5. Transit event visualization with real-time detection
+6. Spectral analysis with atmospheric composition charts
+7. Custom star system builder with form validation
+8. localStorage persistence for custom systems
+9. Binary star systems with dual orbital centers and barycenter physics
 
 ## User Preferences
 
@@ -30,6 +43,10 @@ Preferred communication style: Simple, everyday language.
 2. **Pointer Events Management:** UI overlays use `pointer-events-none` on containers with `pointer-events-auto` on interactive elements to allow 3D interaction underneath
 3. **Animation Frame Loop:** Uses `useFrame` from react-three/fiber for smooth 60fps animations synchronized with the browser's rendering
 4. **Client-Only Rendering:** All 3D rendering happens client-side with no server-side rendering requirements
+5. **Instance Rendering:** Asteroid belt uses InstancedMesh for rendering 2000 asteroids with minimal performance impact
+6. **Transit Detection:** Uses useMemo for synchronous calculations supporting both single and binary star modes
+7. **Throttled Camera Updates:** CameraTracker only updates every 10 frames when movement exceeds 0.1 units to reduce state churn
+8. **Binary Star Physics:** Mass-based barycenter calculations for realistic dual-star orbital mechanics with dynamic lighting
 
 ### Backend Architecture
 
@@ -65,9 +82,16 @@ Preferred communication style: Simple, everyday language.
 - Habitable zone defined by inner/outer radius boundaries
 
 **State Management:**
-- **useSolarSystem:** Controls planet selection, orbit visibility, simulation speed, pause state
+- **useSolarSystem:** Controls planet selection, orbit visibility, simulation speed, pause state, spectral analysis toggle, system builder toggle, binary star mode toggle
 - **useGame:** Manages game phases (ready/playing/ended) - appears to be legacy from template
 - **useAudio:** Controls background music and sound effects with mute functionality
+
+**Recent Architectural Patterns (Phase 2):**
+- **MoonWrapper Component:** Polls planetPositionsRef every 100ms to provide parent planet positions to moon components
+- **CameraTracker Component:** Extracts camera position from Canvas context and passes to DOM-layer components via props
+- **TransitDetector:** Receives planet positions, camera position, and star positions as props; calculates transits using useMemo for synchronous updates
+- **BinaryStar Component:** Reports star positions via callback, updates point light positions with star meshes
+- **localStorage Utilities:** customSystems.ts provides save/load functionality for user-created star systems
 
 ### External Dependencies
 
